@@ -1,0 +1,40 @@
+class Solution {
+public:
+    void p1(TreeNode* p , vector<int>& ans1){
+        if(p==NULL){
+            ans1.push_back(INT_MIN);    //DONT USE 0 OR -1 IT MAY BE THE NODE VALUSE ITSELF. USE NUMBER WHICH IS OUT OF CONSTRAINTS,SO THAT WHILE COMPARING BOTH ARE DIFF.
+            return;
+        } 
+        ans1.push_back(p->val);
+        p1(p->left,ans1);
+        p1(p->right,ans1);
+    }
+    void p2(TreeNode* q , vector<int>& ans2){
+        if(q==NULL){
+            ans2.push_back(INT_MIN);
+            return;
+        }
+        ans2.push_back(q->val);
+        p2(q->left,ans2);
+        p2(q->right,ans2);
+    }
+    bool isSameTree(TreeNode* p, TreeNode* q) {
+        vector<int> ans1;
+        vector<int> ans2;
+        p1(p,ans1);
+        p2(q,ans2);
+        int i = 0;
+        int j = 0;
+        int n = ans1.size();
+        int m = ans2.size();
+        if(n!=m) return false;
+        while(i<n){
+            if(ans1[i]!=ans2[j]){
+                return false;
+            }
+            i++;
+            j++;
+        }
+        return true;
+    }
+};
