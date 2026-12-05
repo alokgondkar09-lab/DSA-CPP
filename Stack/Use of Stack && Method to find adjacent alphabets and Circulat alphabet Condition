@@ -1,0 +1,22 @@
+class Solution {
+public:
+    string resultingString(string s) {
+        int n = s.size();
+        stack<int> st;
+        for(int i=0;i<n;i++){
+            if(st.empty()) st.push(s[i]);
+            else if((st.top()=='z' and s[i]=='a') || (st.top()=='a' and s[i]=='z')){
+                st.pop();
+            }
+            else if(!st.empty() and abs(st.top()-s[i])==1) st.pop();                        -->>HERE NN ORD() FUNCTION , WE CAN DIRECTLY SUBTRACT CHAR'S TO OBTAIN ASCII VALUES.
+            else st.push(s[i]);
+        }
+        string t;
+        while(!st.empty()){
+            t+=st.top();
+            st.pop();
+        }
+        reverse(t.begin(),t.end());                                    -->>DONT FORGET THIS OR JUST USE int i = 0 s[i]=st.top() st.pop() i++.
+        return t;
+    }
+};
