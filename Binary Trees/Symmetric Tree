@@ -1,0 +1,32 @@
+class Solution {
+public:
+    void p1(TreeNode* root,vector<int>& ans1){
+        if(root==NULL){
+            ans1.push_back(-101);
+            return;
+        }
+        ans1.push_back(root->val);
+        p1(root->left,ans1);
+        p1(root->right,ans1);
+    }
+    void p2(TreeNode* root,vector<int>& ans2){
+        if(root==NULL){
+            ans2.push_back(-101);
+            return;
+        }
+        ans2.push_back(root->val);
+        p2(root->right,ans2);            //here right first ans left second while checking foe symm
+        p2(root->left,ans2);
+    }
+    bool isSymmetric(TreeNode* root) {
+        if(root==NULL) return true;
+        vector<int> ans1;
+        vector<int> ans2;
+        p1(root->left,ans1);
+        p2(root->right,ans2);
+        if(ans1.size() == ans2.size() && equal(ans1.begin(), ans1.end(), ans2.begin())){
+            return true;
+        }
+        else return false;
+    }
+};
