@@ -1,0 +1,15 @@
+class Solution {
+public:
+    void invert(TreeNode* root){
+        if(root==NULL) return;                       //otherwise we cant access root ka left or right.
+        TreeNode* temp = root->left;                //store left in temp varible for next use , because later the value will be updated or changed.
+        root->left = root->right;                  //make value of leftroot to value of rightroot
+        root->right = temp;                       //use temp which strores old left root value
+        invert(root->left);
+        invert(root->right);
+    }
+    TreeNode* invertTree(TreeNode* root) {
+        invert(root);
+        return root;  //given
+    }
+};
