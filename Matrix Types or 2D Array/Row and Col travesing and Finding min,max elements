@@ -1,0 +1,42 @@
+class Solution {
+public:
+    vector<int> luckyNumbers(vector<vector<int>>& arr) {
+        int n = arr.size();
+        int m = arr[0].size();
+        vector<int> ans1;
+        vector<int> ans2;
+      -->>  //row traversing and finding min ele.
+        for(int i=0;i<n;i++){
+            int j = 0; int mini = INT_MAX;
+            while(j<m){
+                if(arr[i][j]<mini){
+                    mini = arr[i][j];
+                }
+                j++;
+            }
+            ans1.push_back(mini);
+        }
+     -->>   //column traversing
+        for(int j=0;j<m;j++){
+            int i = 0; int maxi = INT_MIN;
+            while(i<n){
+                if(arr[i][j]>maxi){
+                    maxi = arr[i][j];
+                }
+                i++;
+            }
+            ans2.push_back(maxi);
+        }
+   -->>     //Finding the common ele in both ans arrays.
+        int a = ans1.size();
+        int b = ans2.size();
+        for(int i=0;i<a;i++){
+            for(int j=0;j<b;j++){
+                if(ans1[i]==ans2[j]){
+                    return {ans1[i]};
+                }
+            }
+        }
+        return {};
+    }
+};
