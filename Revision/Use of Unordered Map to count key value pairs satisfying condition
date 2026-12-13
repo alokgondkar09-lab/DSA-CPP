@@ -1,0 +1,23 @@
+class Solution {
+public:
+    long long countPairs(vector<int>& arr, int d) {
+        int n = arr.size();
+        for(int i=0;i<n;i++){
+            string s = to_string(arr[i]);
+            int a = s.size();
+            int sum = 0;
+            for(int j=0;j<a;j++){
+                sum+=(s[j]-'0');
+            }
+            arr[i] = sum;
+        }
+        //use mp to prevent tle from nested loop
+        unordered_map<int, long long> mp;
+        long long count = 0;
+        for(int j = d; j < n; j++) {
+              mp[arr[j-d]]++;
+              count += mp[arr[j]];
+        }
+        return count;
+    }
+};
