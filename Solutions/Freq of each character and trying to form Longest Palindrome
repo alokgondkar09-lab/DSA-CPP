@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int longestPalindrome(string s) {
+        int n = s.size();
+        int Freq[26] = {0};
+        for(int i=0;i<n;i++){
+            Freq[s[i]-'a']++;           //since our Freq array as size 26 we should use (-'a')  , if you dont want to use this then make int Freq[128] = {0};  (dont forget to initialize to 0.
+        }
+        int count = 0;
+        bool odd = false;
+        for(int i=0;i<=26;i++){
+            if(Freq[i]%2==0){
+                count+=Freq[i];
+            }
+            if(Freq[i]%2!=0){
+                count+=Freq[i] - 1;  //lets say a has frequency of 5 instead of leaving it we can use 4 of them to form palindrome
+            }
+            if(Freq[i]==1) odd = true;        //if a character has frequency 1 we can use it in middle because it does not disturb palindromic sequence.
+        }
+        if(odd==true) count++;
+        return count;
+    }
+};
