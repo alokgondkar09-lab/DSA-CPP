@@ -1,0 +1,22 @@
+class Solution {
+public:
+    bool isPrefixString(string s, vector<string>& arr) {
+        int n = arr.size();
+        string t = "";
+        for(int i=0;i<n;i++){
+            t+=arr[i];
+            if(t==s){
+                return true;
+            }
+        }
+        return false;
+    }
+};
+
+// - t += arr[i] → adds the entire string.
+// - t.push_back(arr[i][0]) → adds only the first character of that string.
+// // so if we want to push back only we should use nested loop to push complete word.
+//         for(int i = 0; i < arr.size(); i++) {
+//             for(int j = 0; j < arr[i].size(); j++) {
+//                 t.push_back(arr[i][j]);
+//             } like this.
