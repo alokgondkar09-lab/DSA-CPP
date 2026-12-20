@@ -1,0 +1,82 @@
+class Solution {
+public:
+    long long subArrayRanges(vector<int>& arr) {
+        int n = arr.size();
+        long long sum = 0;
+        for(int i=0;i<n;i++){
+            int mx = INT_MIN;
+            int mn = INT_MAX;
+            for(int j=i;j<n;j++){
+                mx = max(mx,arr[j]);
+                mn = min(mn,arr[j]);
+                sum+=mx-mn;              //this should be inside inner loop.
+            } 
+        }
+        return sum;
+    }
+}
+
+class Solution {
+public:
+    long long subArrayRanges(vector<int>& arr) {
+        int n = arr.size();
+        long long sum = 0;
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                int mx = INT_MIN;
+                int mn = INT_MAX;
+                long long range = 0;
+                for(int k=i;k<=j;k++){
+                    // ans.push_back(arr[k]);
+                    mx = max(mx,arr[k]);
+                    mn = min(mn,arr[k]);
+                }
+                range = mx - mn;
+                sum+=range;
+            }
+        }
+        return sum;
+    }
+
+
+    class Solution {
+public:
+    double extremumRatioSum(vector<int>& arr) {
+        int n = arr.size();
+        double sum = 0;
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                int mx = INT_MIN; 
+                int mn = INT_MAX;
+                for(int k=i;k<=j;k++){
+                    // ans.push_back(arr[k]);
+                    mx = max(mx,arr[k]);
+                    mn = min(mn,arr[k]);
+                }
+                double a = (double)mx/mn;
+                sum+=a;
+            }
+        }
+        return sum;
+    }
+};
+
+class Solution {
+public:
+    int countSubarrays(vector<int>& arr) {
+        int n = arr.size();
+        unordered_map<int,int> mp;
+        int count = 0;
+        for(int i=0;i<n;i++){
+            mp[arr[i]]++;
+        }
+        for(int ele : arr){
+            if(mp[ele]>=2){
+                count+=mp[ele]-1;
+                mp[ele] = 0;
+            }
+        }
+        return count;
+    }
+};
+};
