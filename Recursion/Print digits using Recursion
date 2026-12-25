@@ -1,0 +1,29 @@
+#include<bits/stdc++.h>
+using namespace std;
+void print(string s,int index){
+    if(index==s.size()){
+        return;
+    }
+    int a = s[index] - '0';
+    cout<<a<<" ";
+    print(s,index+1);
+}
+int main(){
+    int t;
+    cin>>t;
+    while(t--){
+        int n;
+        cin>>n;
+        string s = to_string(n);
+        print(s,0);
+        cout<<endl;
+    }
+}
+
+
+
+void printDigits(int n) {
+    if (n == 0) return;
+    printDigits(n / 10);
+    cout << n % 10 << " ";
+}
