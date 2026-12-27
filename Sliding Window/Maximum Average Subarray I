@@ -1,0 +1,25 @@
+class Solution {
+public:
+    double findMaxAverage(vector<int>& arr, int k) {
+        int n = arr.size();
+        double sum = 0;
+        double maxavg = INT_MIN;
+        for(int i=0;i<k;i++){
+            sum+=arr[i];
+        }
+        maxavg = (double)sum/k;                                              //dont forgert this because we have not considered avg of first k elements in 2nd loop.
+
+        if(k==n){                                                            //EDGE CASE
+            return (double)sum/k;
+        }
+
+        int i=0;
+        for(int j=k;j<n;j++){                                                //if(k=n) this loop never runs.
+            sum = sum - arr[i] + arr[j];
+            double a = (double)sum/k;
+            maxavg = max(maxavg,a);
+            i++;
+        }
+        return maxavg;
+    }
+};
