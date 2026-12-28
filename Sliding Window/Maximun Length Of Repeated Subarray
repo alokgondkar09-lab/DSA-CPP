@@ -1,0 +1,33 @@
+class Solution {
+public:
+    int findLength(vector<int>& nums1, vector<int>& nums2) {
+        set<vector<int>> set1;
+        set<vector<int>> set2;
+        int n = nums1.size();
+        int m = nums2.size();
+        for(int i=0;i<n;i++){
+            vector<int> temp;
+            for(int j=i;j<n;j++){
+                temp.push_back(nums1[j]);
+                set1.insert(temp);
+            }
+        }
+        for(int i=0;i<m;i++){
+            vector<int> temp;
+            for(int j=i;j<m;j++){
+                temp.push_back(nums2[j]);
+                set2.insert(temp);
+            }
+        }
+        int maxlen = 0;
+        for(auto ele1 : set1){
+            for(auto ele2 : set2){
+                if(ele1==ele2){
+                    int len = ele1.size();
+                    maxlen = max(maxlen,len);
+                }
+            }
+        }
+        return maxlen;
+    }
+};
