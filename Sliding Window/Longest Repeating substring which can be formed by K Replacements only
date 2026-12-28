@@ -1,0 +1,35 @@
+class Solution {
+public:
+    int characterReplacement(string s, int k) {
+        int n = s.size();
+        int l = 0;
+        int r = 0;
+        int maxlen = 0;
+        int maxfreq = 0;
+        int arr[26] = {0};
+        
+        while(r<n){
+            arr[s[r]-'A']++;
+            maxfreq = max(maxfreq,arr[s[r]-'A']);
+            
+            while((r-l+1)-maxfreq > k){
+                arr[s[l]-'A']--;
+                l++;
+                maxfreq = 0;   //set it to 0.
+                //Now get the new and max possible (maxfreq) from hash array(26).
+                for(int i=0;i<25;i++){
+                    maxfreq = max(maxfreq,arr[i]);
+                    // cout<<maxfreq; <<--
+                }
+            }
+
+            if( (r-l+1)-maxfreq <= k){
+                //now update the maxlen.
+                maxlen = max(maxlen, (r-l+1));   //present len is (r-l+1).
+            }
+
+            r++;     //infinte loop(TLE).
+        }
+        return maxlen;
+    }
+};
