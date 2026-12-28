@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int ans(vector<int> arr,int tar){
+        int n = arr.size();
+        int l=0,r=0,count=0,sum=0;
+        //sum<=k , sum<=k-1;
+        while(r<n){
+            sum+=arr[r];
+            while(sum>tar  and l<r){
+                sum-=arr[l];
+                l++;
+            }
+            if(sum<=tar){
+                count+=r-l+1;                                -->> //add all possible subarray within r and l.because all of their sum will be less than or equal to tar . 
+            }
+            r++;
+        }
+        return count;
+    }
+    int numSubarraysWithSum(vector<int>& arr, int goal) {
+        return ans(arr,goal) - ans(arr,goal-1);
+
+                                                           -->>// fanswer = atmost(k)-atmost(k-1)-->>(sum<=k - sum<=k-1 = sum=k);
+    }
+};
