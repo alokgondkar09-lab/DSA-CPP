@@ -1,0 +1,34 @@
+class Solution {
+public:
+    int numSubarrayProductLessThanK(vector<int>& nums, int k) {
+        int n = nums.size();
+        if(k<=1){
+            return 0;
+        }
+        int pro = 1 , count = 0 , l=0,r=0;
+        while(r<n){
+            pro*=nums[r];
+            while(pro>=k and l<=r){    
+                pro/=nums[l];
+                l++;
+            }
+            if(pro<k){
+                count+=(r-l+1); //count all subarrays possible with in the window
+            }
+            r++;
+        }
+        return count;
+    }
+};
+
+
+
+// 1.Expand the window.
+// 2.Shrink until valid.
+// 3.Count r-l+1.
+
+// ex: [10,2,5]{
+//     the possible subarrays are
+//     [5] [2] [10 2 5]
+//     why not [10] [10 2] because we will have counted it if valid while expanding only.
+// }
