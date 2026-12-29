@@ -1,0 +1,25 @@
+->>BRUTE SOLUTION O(N*N);
+
+class Solution {
+public:
+    bool isvowel(char ch){
+        if(ch=='a' || ch=='e'|| ch=='i' || ch=='o'|| ch=='u'){
+            return true;
+        }
+        else return false;
+    }
+    int maxVowels(string s, int k) {
+        int n = s.size();
+        int maxlen = 0;
+        for(int i=0;i<=n-k;i++){
+            int count = 0;
+            for(int j=i;j<k+i;j++){
+                if(isvowel(s[j])){
+                    count++;
+                }
+            }
+            maxlen = max(maxlen,count);
+        }
+        return maxlen;
+    }
+};
