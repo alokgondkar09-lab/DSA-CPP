@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int maximumUniqueSubarray(vector<int>& arr) {
+        int n = arr.size();
+        unordered_map<int,int> freq;
+        int l=0,r=0,sum=0,maxsum=0;
+        
+        while(r<n){
+            freq[arr[r]]++;
+            while(freq[arr[r]]>1 and l<=r){   -->>//first make window valid before adding to sum
+                sum-=arr[l];
+                freq[arr[l]]--;
+                l++;
+            }
+            if(freq[arr[r]]<=1){ ---->>> //always this condition comes 2nd.
+                sum+=arr[r];
+            }
+            maxsum = max(maxsum,sum);
+            r++;
+        }
+        return maxsum;
+    }
+};
