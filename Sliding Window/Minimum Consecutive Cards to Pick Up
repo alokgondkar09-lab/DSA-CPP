@@ -1,0 +1,20 @@
+class Solution {
+public:
+    int minimumCardPickup(vector<int>& arr) {
+        int n = arr.size();
+        int l=0,r=0,minlen=INT_MAX;
+        unordered_map<int,int> freq;
+
+        while(r<n){
+            freq[arr[r]]++;
+            while(freq[arr[r]]==2){         //not if use while(because we want min possible len)
+                minlen = min(minlen,r-l+1);
+                freq[arr[l]]--;
+                l++;
+            }
+            r++;
+        }
+        if(minlen!=INT_MAX) return minlen;
+        else return -1;
+    }
+};
