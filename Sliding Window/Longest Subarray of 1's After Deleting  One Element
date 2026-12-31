@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int longestSubarray(vector<int>& arr) {
+        int n = arr.size();
+        int l=0,r=0,maxlen=0,count=0;
+        while(r<n){
+            if(arr[r]==0){
+                count++;
+            }
+            if(count>1){          //or also can use while but TC=o(2n).
+                if(arr[l]==0){
+                    count--;
+                }
+                l++;
+            }
+            if(count<=1){
+                maxlen = max(maxlen,r-l+1);
+            }
+            r++;
+        }
+        return maxlen-1;   //because we have to remove that 1 zero in maxlen subarray , so after removing ans=maxlen-1.
+    }
+};
