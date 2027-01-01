@@ -1,0 +1,28 @@
+class Solution {
+public:
+    ListNode* modifiedList(vector<int>& arr, ListNode* head) {
+        unordered_set<int> set;
+        for(int x : arr){
+            set.insert(x);
+        }
+
+       -->> //start from head->next node and handle head node at last.
+        ListNode* temp = head->next;
+        ListNode* j = head;
+        while(temp!=NULL){
+            if(set.contains(temp->val)){
+                j->next = temp->next;
+            }
+            else{
+                j = j->next;    -->> //if set does not conatins that node then move j.(dry run for ex 2).
+            }
+            temp = temp->next;
+        }
+
+      -->>  //now consider case where head->val is present in set.
+        if(set.contains(head->val)){
+            head = head->next;
+        }
+        return head;
+    }
+};
