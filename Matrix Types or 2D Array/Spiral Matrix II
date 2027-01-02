@@ -1,0 +1,32 @@
+class Solution {
+public:
+    vector<vector<int>> generateMatrix(int n) {
+        int minr = 0;int maxr = n-1;int minc=0;int maxc = n-1;
+        vector<vector<int>> matrix(n,vector<int>(n));          //n*n matrix.
+
+        int num = 1;
+        while(minr<=maxr and minc<=maxc){
+            for(int i=minc;i<=maxc;i++){
+                matrix[minr][i] = num;  //keep on filling the values in spiral order.
+                num++;
+            }
+            minr++;
+            for(int i=minr;i<=maxr;i++){
+                matrix[i][maxc] = num;
+                num++;
+            }
+            maxc--;
+            for(int i=maxc;i>=minc;i--){
+                matrix[maxr][i] = num;
+                num++;
+            }
+            maxr--;
+            for(int i=maxr;i>=minr;i--){
+                matrix[i][minc] = num;
+                num++;
+            }
+            minc++;
+        }
+        return matrix;
+    }
+};
